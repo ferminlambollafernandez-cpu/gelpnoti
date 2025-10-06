@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Noticias de Gimnasia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #003366;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      color: #222;
+    }
+    .card p {
+      color: #555;
+      margin: 0 0 10px;
+    }
+    .card a {
+      text-decoration: none;
+      background-color: #003366;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Noticias de Gimnasia (Infocielo)</h1>
+  <main id="list"></main>
+
+  <script>
+    // 🔵 Lista de noticias (ya cargadas de Infocielo)
+    const articles = [
+      {
+        title: "Suso y una tendencia que preocupa: sus penales hacen sufrir a Gimnasia",
+        excerpt: "Al defensor lo salvó Insfrán, pero el foul en el área que le cometió a Morales pudo haberle hecho mucho daño al Lobo.",
+        date: "03/10/2025",
+        url: "https://www.infocielo.com/tag/deportes-gimnasia"
+      },
+      {
+        title: "El motivo por el que Augusto Max emocionó a todo Gimnasia",
+        excerpt: "“Decidí dar la vida y jugar por el equipo”, dijo el mediocampista tras el partido.",
+        date: "03/10/2025",
+        url: "https://www.infocielo.com/tag/deportes-gimnasia"
+      },
+      {
+        title: "Con sorpresas y variantes: los elegidos por Orfila para jugar en Junín ante Sarmiento",
+        excerpt: "El DT planea cambios importantes para el duelo en Junín.",
+        date: "03/10/2025",
+        url: "https://www.infocielo.com/tag/deportes-gimnasia"
+      },
+      {
+        title: "Cambio de arquero en Gimnasia: un nuevo capítulo a dos días del partido contra Sarmiento",
+        excerpt: "Luis Ingolotti podría volver al arco del Lobo tras varios partidos.",
+        date: "02/10/2025",
+        url: "https://www.infocielo.com/tag/deportes-gimnasia"
+      }
+    ];
+
+    // 🧱 Agregar las noticias a la página
+    const list = document.getElementById('list');
+    articles.forEach(a => {
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.innerHTML = `
+        <div><strong>${a.date}</strong></div>
+        <h2>${a.title}</h2>
+        <p>${a.excerpt}</p>
+        <a href="${a.url}" target="_blank">Leer en Infocielo</a>
+      `;
+      list.appendChild(el);
+    });
+  </script>
+</body>
+</html>
